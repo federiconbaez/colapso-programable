@@ -9,6 +9,8 @@ La tesis tiene 37 capítulos y está en castellano e inglés.
 |---|---|
 | `src/mipt.py` | Simulación de la transición inducida por medición en circuitos de Clifford brickwork monitoreados (Stim). Calcula la densidad de entrelazamiento s = S_{n/2}/(n/2) en función de la tasa de medición p. |
 | `src/plot.py` | Genera la Figura 1 y estima κ(n) = max_p p·s(p). |
+| `tests/` | Pruebas de cordura de la simulación (`pytest -q`). |
+| `docs/` | Resumen de 2 páginas en inglés y castellano (`SUMMARY_EN.md`, `SUMMARY_ES.md`). |
 | `data/mipt.csv` | Resultados usados en la tesis: n ∈ {16, 32, 64}, 24 muestras por punto, semilla 20261203 (reproducible: los Cliffords y las mediciones se derivan de esa semilla). |
 | `figures/fig_mipt.png` | Figura 1. |
 | `src/content.py`, `src/dedic.py`, `src/build.py` | Texto y generador de los PDF (reportlab). |
@@ -18,8 +20,9 @@ La tesis tiene 37 capítulos y está en castellano e inglés.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python3 src/mipt.py 16,32,64 24    # ~1 min en CPU de escritorio
+pip install -r requirements.txt -r requirements-dev.txt
+pytest -q                          # pruebas
+python3 src/mipt.py 16,32,64 24    # ~20 s en CPU de escritorio; --help muestra --seed, --out, --pstep
 python3 src/plot.py
 ```
 
