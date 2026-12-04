@@ -54,3 +54,15 @@ def test_sweep_is_reproducible():
     r1 = mipt.sweep([8], 3, seed=5, pmax=0.06, pstep=0.03, log=lambda *a: None)
     r2 = mipt.sweep([8], 3, seed=5, pmax=0.06, pstep=0.03, log=lambda *a: None)
     assert r1 == r2 and len(r1) == 3
+
+
+def test_kappa_bootstrap_on_synthetic_data():
+    import pandas as pd
+    import kappa_bootstrap as kb
+    p = np.round(np.arange(0.0, 0.4, 0.03), 3)
+    rows = [(n, x, (1 - x / 0.2) * (1 + 1.0 / n), 0.005) for n in (16, 64) for x in p]
+    d = pd.DataFrame(rows, columns=["n", "p", "s_mean", "s_sem"])
+    table, steps = kb.analyze(d, draws=2000, seed=1)
+    assert all(r["lo"] <= r["kappa"] + 5 * r["sd"] and r["hi"] >= r["kappa"] - 5 * r["sd"] for r in table)
+    assert all(r["bias"] >= -1e-3 for r in table)   # el maximo de valores ruidosos no sesga a la baja
+    assert steps[0]["diff"] > 0 and steps[0]["p_pos"] > 0.9   # n=16 tiene kappa mayor por construccion

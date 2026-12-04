@@ -9,6 +9,8 @@ La tesis tiene 37 capítulos y está en castellano e inglés.
 |---|---|
 | `src/mipt.py` | Simulación de la transición inducida por medición en circuitos de Clifford brickwork monitoreados (Stim). Calcula la densidad de entrelazamiento s = S_{n/2}/(n/2) en función de la tasa de medición p. |
 | `src/plot.py` | Genera la Figura 1 y estima κ(n) = max_p p·s(p). |
+| `src/kappa_bootstrap.py` | Incertidumbre de κ(n) por bootstrap paramétrico (sesgo, IC 95 %, significancia de la bajada). |
+| `paper/` | Nota de 3 páginas en LaTeX (`main.tex`) y PDF (`main.pdf`). |
 | `tests/` | Pruebas de cordura de la simulación (`pytest -q`). |
 | `docs/` | Resumen de 2 páginas en inglés y castellano (`SUMMARY_EN.md`, `SUMMARY_ES.md`). |
 | `data/mipt.csv` | Resultados usados en la tesis: n ∈ {16, 32, 64}, 24 muestras por punto, semilla 20261203 (reproducible: los Cliffords y las mediciones se derivan de esa semilla). |

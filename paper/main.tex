@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,hyperref,microtype}
+\Urlmuskip=0mu plus 2mu
+\def\UrlBreaks{\do\/\do\-\do\.\do\_}
+\usepackage[top=2.2cm,bottom=2.2cm,left=2.4cm,right=2.4cm]{geometry}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\title{A small reproducible stabilizer study of $\max_p\, p\,s(p)$\\ in monitored Clifford circuits}
+\author{Federico Nicolas Baez Rizzo\\ \small Independent researcher, Buenos Aires, Argentina\\
+\small \href{mailto:federiconbaez@gmail.com}{federiconbaez@gmail.com}}
+\date{December 2026 \\ \small Exploratory note, not peer reviewed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We simulate brickwork random Clifford circuits with single-qubit $Z$ measurements at rate $p$ on open chains of $n=16,32,64$ qubits, 24 samples per point, and record the half-chain entanglement density $s=S_{n/2}/(n/2)$. The data are compatible with the volume-to-area transition at the reported $p_c\approx0.16$, with no precise $p_c$ claimed. We then look at $\kappa(n)=\max_p\,p\,s(p;n)$, the largest product of measurement rate and entanglement density reachable on our grid. We find $\kappa=0.036,\,0.030,\,0.027$ for $n=16,32,64$, attained at $p^\ast\approx p_c/2$. A parametric bootstrap puts each step of this decrease at about $2\sigma$ (2.7$\sigma$ end to end), so the data neither establish convergence nor rule it out; and since $\kappa$ is defined as a maximum, it carries no predictive content by itself. We state the question of whether it admits a bound or scaling form, and release code and data that reproduce every number byte for byte.
+\end{abstract}
+
+\section{Setup}
+Consider an open chain of $n$ qubits in $|0\rangle^{\otimes n}$. At layer $t$ we apply independent uniformly random two-qubit Clifford gates on the pairs $(a,a+1)$ with $a\equiv t \pmod 2$, and then measure each qubit in the $Z$ basis with probability $p$. We run $2n$ layers. The circuits are simulated exactly with Stim~\cite{gidney2021} using stabilizer tableaux~\cite{aaronson2004}. For a region $A$ of the final stabilizer state with generator matrix $G$, the entanglement entropy in bits is
+\begin{equation}
+S_A=\operatorname{rank}_{\mathrm{GF}(2)}\!\left(G|_A\right)-|A|,
+\end{equation}
+and we use $A=\{1,\dots,n/2\}$ and $s=S_A/(n/2)\in[0,1]$.
+
+\paragraph{Reproducibility.} All randomness (choice of Cliffords, which qubits are measured, and measurement outcomes) derives from one seed (20261203). \texttt{stim.Tableau.random} accepts no seed, so we enumerate the 11520 two-qubit Cliffords once (720 symplectic matrices times 16 Pauli signs) and draw from that list with a seeded NumPy generator. One command regenerates the data file byte for byte, and a test suite checks the rank routine, the entropy of product and Bell states, the group order and seed dependence. Sweep: $p\in\{0,0.03,\dots,0.39\}$.
+
+\section{Results}
+Figure~\ref{fig:s} and Table~\ref{tab:s} show $s(p)$. For $p\le0.09$, $s$ varies by $7$--$10\%$ between $n=32$ and $n=64$. For $p\ge0.15$ it decreases clearly with $n$ ($s(0.15)=0.208,\,0.156,\,0.095$ and $s(0.18)=0.130,\,0.099,\,0.049$ for $n=16,32,64$). This is the expected volume-law and area-law behaviour~\cite{li2018,skinner2019,gullans2020}, and the crossover lies within $0.12<p_c<0.18$, compatible with the value $p_c\approx0.16$ reported for Clifford brickwork circuits. With $n\le64$ and 24 samples a finite-size scaling collapse has no statistical power, so we claim no estimate of $p_c$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_mipt.pdf}
+\caption{(a) $s(p)$ for $n=16,32,64$ with standard errors; grey band: $0.12<p<0.18$. (b) $p\,s(p)$; stars mark the maximum that defines $\kappa(n)$.}
+\label{fig:s}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+$p$ & $n=16$ & $n=32$ & $n=64$\\
+\midrule
+0.00 & 0.880 $\pm$ 0.017 & 0.961 $\pm$ 0.007 & 0.973 $\pm$ 0.004\\
+0.03 & 0.646 $\pm$ 0.020 & 0.635 $\pm$ 0.016 & 0.608 $\pm$ 0.012\\
+0.06 & 0.500 $\pm$ 0.033 & 0.461 $\pm$ 0.016 & 0.430 $\pm$ 0.012\\
+0.09 & 0.339 $\pm$ 0.027 & 0.333 $\pm$ 0.018 & 0.299 $\pm$ 0.009\\
+0.12 & 0.297 $\pm$ 0.033 & 0.193 $\pm$ 0.019 & 0.174 $\pm$ 0.013\\
+0.15 & 0.208 $\pm$ 0.025 & 0.156 $\pm$ 0.013 & 0.095 $\pm$ 0.007\\
+0.18 & 0.130 $\pm$ 0.024 & 0.099 $\pm$ 0.015 & 0.049 $\pm$ 0.007\\
+0.24 & 0.073 $\pm$ 0.015 & 0.042 $\pm$ 0.008 & 0.027 $\pm$ 0.005\\
+0.30 & 0.057 $\pm$ 0.015 & 0.031 $\pm$ 0.007 & 0.013 $\pm$ 0.004\\
+\bottomrule
+\end{tabular}
+\caption{Entanglement density $s(p;n)$, mean $\pm$ standard error over 24 samples (selected rows of \texttt{data/mipt.csv}). The standard error is $\mathrm{std}/\sqrt{N}$ with the population standard deviation (ddof\,=\,0), which underestimates it by about 2\%.}
+\label{tab:s}
+\end{table}
+
+\paragraph{The product $p\,s(p)$.} Since $p$ is the per-layer probability of extracting a classical bit from each qubit, $p\,s$ trades extraction against remaining entanglement. We define $\kappa(n)=\max_p\,p\,s(p;n)$ on the grid. Because $\kappa$ is the maximum of noisy estimates it is biased upward, and differences between sizes are only a few standard errors, so we quantify both with a parametric bootstrap (20\,000 draws; each $s(p;n)$ resampled as a normal with the tabulated mean and standard error, independently across grid points):
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+$n$ & 16 & 32 & 64\\
+\midrule
+$\kappa(n)$ (observed) & 0.0356 & 0.0300 & 0.0270\\
+bootstrap bias & $+0.0009$ & $+0.0001$ & $+0.0001$\\
+95\% interval & [0.031, 0.043] & [0.028, 0.033] & [0.026, 0.029]\\
+$p^\ast$ & 0.12 & 0.09 & 0.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+The differences are $\kappa(16)-\kappa(32)=0.0056\pm0.0035$ ($1.6\sigma$), $\kappa(32)-\kappa(64)=0.0030\pm0.0016$ ($1.9\sigma$) and $\kappa(16)-\kappa(64)=0.0087\pm0.0033$ ($2.7\sigma$). The maximum lies near $p_c/2$, inside the volume-law phase. The bootstrap treats the observed means as the truth and ignores the grid discretization in $p$, so these are optimistic uncertainties.
+
+\section{What is not claimed}
+\begin{itemize}
+\item The point estimates of $\kappa(n)$ decrease with $n$, but each step is only about $2\sigma$: the data are compatible with a slow continued decrease and, though less comfortably, with saturation. No limit $\kappa_\infty$ is estimated; $\kappa(64)$ is at most a tentative upper bound if the trend continues.
+\item Because $\kappa$ is defined as a maximum, the inequality $p\,s(p;n)\le\kappa(n)$ is a restatement, not a law. It would gain content only if $\kappa$ could be predicted from other quantities (for example $p_c$, the shape of $s(p)$ or critical exponents).
+\item The grid step $0.03$ gives $\pm0.015$ uncertainty on $p^\ast$, and $\kappa$ may be slightly underestimated.
+\item Results hold for Clifford brickwork with $Z$ measurements only. Nothing is claimed for Haar-random circuits, other gate sets or other measurement bases.
+\end{itemize}
+
+\section{Open question}
+Is there a known bound or scaling form for $\max_p\,p\,s(p;n)$, or a reason it should or should not converge as $n\to\infty$? The natural next experiment is $n=128,256$ with 200 samples and a finer grid in $p\in[0.05,0.12]$, which the released code supports directly (\texttt{src/mipt.py}; the uncertainty analysis above is \texttt{src/kappa\_bootstrap.py}).
+
+\paragraph{Availability.} Code, data, tests and the figure: \url{https://github.com/federiconbaez/colapso-programable}.
+
+\paragraph{AI assistance.} The code and the text of this note were produced with the assistance of an AI model (Claude, Anthropic). All numbers are produced by the released code from the released data file; the author is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{li2018} Y.~Li, X.~Chen, M.~P.~A.~Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys.\ Rev.\ B \textbf{98}, 205136 (2018).
+\bibitem{skinner2019} B.~Skinner, J.~Ruhman, A.~Nahum, Measurement-induced phase transitions in the dynamics of entanglement, Phys.\ Rev.\ X \textbf{9}, 031009 (2019).
+\bibitem{gullans2020} M.~J.~Gullans, D.~A.~Huse, Dynamical purification phase transition induced by quantum measurements, Phys.\ Rev.\ X \textbf{10}, 041020 (2020).
+\bibitem{aaronson2004} S.~Aaronson, D.~Gottesman, Improved simulation of stabilizer circuits, Phys.\ Rev.\ A \textbf{70}, 052328 (2004).
+\bibitem{gidney2021} C.~Gidney, Stim: a fast stabilizer circuit simulator, Quantum \textbf{5}, 497 (2021).
+\end{thebibliography}
+\end{document}
