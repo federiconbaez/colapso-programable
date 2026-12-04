@@ -116,8 +116,8 @@ for i, (mov, tes, ten, bes, ben, bx) in enumerate(C.CH, 1):
         if para.strip(): S.append(Paragraph(esc(para.strip()), body))
     if bx == "FIG":
         S += [Image("../figures/fig_mipt.png", width=16 * cm, height=5.76 * cm),
-              Paragraph(esc(L("Figura 1. Izquierda: densidad de entrelazamiento s(p) para n = 16, 32, 64 (banda gris: región de transición). Derecha: p·s(p), cuyo máximo estima κ(n). Qué ver: curvas superpuestas a la izquierda de la banda (régimen ondulatorio) y separadas a la derecha (régimen corpuscular).",
-                              "Figure 1. Left: entanglement density s(p) for n = 16, 32, 64 (grey band: transition region). Right: p·s(p), whose maximum estimates κ(n). What to see: curves overlapping left of the band (wave regime) and separating right of it (particle regime).")), ParagraphStyle("cap", parent=body, fontSize=8.5, leading=11.5, fontName="DVI"))]
+              Paragraph(esc(L("Figura 1. Izquierda: densidad de entrelazamiento s(p) para n = 16, 32, 64 (banda gris: región de transición). Derecha: p·s(p), cuyo máximo estima κ(n). Qué ver: curvas próximas a la izquierda de la banda (régimen ondulatorio; n = 32 y 64 difieren un 7–10 %) y claramente separadas a la derecha (régimen corpuscular).",
+                              "Figure 1. Left: entanglement density s(p) for n = 16, 32, 64 (grey band: transition region). Right: p·s(p), whose maximum estimates κ(n). What to see: curves close together left of the band (wave regime; n = 32 and 64 differ by 7–10 %) and clearly separated right of it (particle regime).")), ParagraphStyle("cap", parent=body, fontSize=8.5, leading=11.5, fontName="DVI"))]
     elif bx:
         kind, xes, xen = bx
         S += [Spacer(1, 4), box(xes if ES else xen, *(PUR if kind == "teo" else GRN), style=mono if kind == "teo" else boxs)]
