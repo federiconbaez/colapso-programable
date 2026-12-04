@@ -12,7 +12,7 @@ Sweep: n ∈ {16, 32, 64}, p ∈ {0, 0.03, …, 0.39}, 24 samples per point, see
 
 ## What was found
 
-1. **The transition is where it should be.** For p ≤ 0.09, s varies little with n between 32 and 64 (7–10 %); for p ≥ 0.15 it falls with n (s(0.15) = 0.208 / 0.156 / 0.095 and s(0.18) = 0.130 / 0.099 / 0.049 for n = 16 / 32 / 64). This is compatible with the published p_c ≈ 0.16 for Clifford brickwork. **No precise p_c is claimed**: n ≤ 64 and 24 samples are not enough for a finite-size scaling collapse.
+1. **The transition is where it should be.** For p ≤ 0.09, s varies little with n between 32 and 64 (7–10 %); for p ≥ 0.15 it falls with n (s(0.15) = 0.208 / 0.156 / 0.095 and s(0.18) = 0.130 / 0.099 / 0.049 for n = 16 / 32 / 64). This is compatible with the published p_c ≈ 0.16 for Clifford brickwork (Li–Chen–Fisher 2019: ≈ 0.16; Gullans–Huse 2020: 0.1593(5), periodic boundaries). **No precise p_c is claimed**: n ≤ 64 and 24 samples are not enough for a finite-size scaling collapse.
 2. **A product that is maximal inside the volume phase.** Define κ(n) = max_p p·s(p; n) on the grid:
 
    | n | κ(n) | 95 % interval (bootstrap) | p* |

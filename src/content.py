@@ -213,12 +213,12 @@ What is new is not p_c, which was already known. What is new is using these data
  "First estimate of κ",
 """Se define κ(n) = max_p p·s(p; n) sobre la grilla simulada. Resultados (ESTIMACIÓN): κ(16) = 0,036, κ(32) = 0,030 y κ(64) = 0,027. El máximo se alcanza en p* = 0,12 para n = 16 y en p* = 0,09 para n = 32 y 64, dentro de la fase de volumen y aproximadamente a la mitad de p_c.
 Interpretación de diseño: si un algoritmo dinámico necesita a la vez interferencia extensiva y extracción clásica por capa (por ejemplo, un decodificador que lee síndromes mientras computa), el punto óptimo no está cerca del umbral. Está alrededor de p_c/2. Operar cerca de p_c para "extraer más" no conviene: el producto ya está cayendo y las fluctuaciones crecen.
-Estatus epistémico: κ(64) = 0,027 es una ESTIMACIÓN con grilla de paso 0,03 (error de discretización en p* de ±0,015) y error estadístico por punto de σ_s ≈ 0,01. κ(n) todavía decrece con n (0,036 → 0,030 → 0,027): la convergencia no está demostrada, y κ(64) es a lo sumo una cota superior tentativa de κ_∞ si la tendencia continúa.""",
+Estatus epistémico: κ(64) = 0,027 es una ESTIMACIÓN con grilla de paso 0,03 (error de discretización en p* de ±0,015) y error estadístico por punto de σ_s ≈ 0,01. κ(n) baja con n (0,036 → 0,030 → 0,027), pero cada escalón es de solo ≈ 2σ (2,7σ de n = 16 a 64, bootstrap paramétrico): ni la convergencia ni la bajada continua están demostradas, y κ(64) es a lo sumo una cota superior tentativa de κ_∞ si la tendencia continúa.""",
 """Define κ(n) = max_p p·s(p; n) over the simulated grid. Results (ESTIMATE): κ(16) = 0.036, κ(32) = 0.030 and κ(64) = 0.027. The maximum is reached at p* = 0.12 for n = 16 and at p* = 0.09 for n = 32 and 64, inside the volume phase and roughly at half of p_c.
 Design reading: if a dynamic algorithm needs both extensive interference and per-layer classical extraction (for example, a decoder reading syndromes while computing), the optimum is not near the threshold. It sits around p_c/2. Operating near p_c "to extract more" does not pay: the product is already falling and fluctuations grow.
-Epistemic status: κ(64) = 0.027 is an ESTIMATE with grid step 0.03 (discretization error in p* of ±0.015) and per-point statistical error σ_s ≈ 0.01. κ(n) still decreases with n (0.036 → 0.030 → 0.027): convergence is not demonstrated, and κ(64) is at most a tentative upper bound on κ_∞ if the trend continues.""",
-("sol", "⬡ SOLUCIÓN 4 DE 5 — Regla de diseño FNBR: en circuitos dinámicos que deben interferir y extraer a la vez, operar en p* ≈ p_c/2. Primera estimación para Clifford brickwork: κ(64) ≈ 0,027 (κ(n) aún decrece).",
- "⬡ SOLUTION 4 OF 5 — FNBR design rule: in dynamic circuits that must interfere and extract at once, operate at p* ≈ p_c/2. First estimate for Clifford brickwork: κ(64) ≈ 0.027 (κ(n) still decreasing).")),
+Epistemic status: κ(64) = 0.027 is an ESTIMATE with grid step 0.03 (discretization error in p* of ±0.015) and per-point statistical error σ_s ≈ 0.01. κ(n) falls with n (0.036 → 0.030 → 0.027), but each step is only ≈ 2σ (2.7σ from n = 16 to 64, parametric bootstrap): neither convergence nor continued decrease is demonstrated, and κ(64) is at most a tentative upper bound on κ_∞ if the trend continues.""",
+("sol", "⬡ SOLUCIÓN 4 DE 5 — Regla de diseño FNBR: en circuitos dinámicos que deben interferir y extraer a la vez, operar en p* ≈ p_c/2. Primera estimación para Clifford brickwork: κ(64) ≈ 0,027 (κ(n) baja ≈ 2σ por escalón).",
+ "⬡ SOLUTION 4 OF 5 — FNBR design rule: in dynamic circuits that must interfere and extract at once, operate at p* ≈ p_c/2. First estimate for Clifford brickwork: κ(64) ≈ 0.027 (κ(n) falls ≈ 2σ per step).")),
 
 (3, "Un medidor de dualidad para circuitos",
  "A duality meter for circuits",
@@ -240,11 +240,11 @@ The link to duality is direct: measuring projects onto the classical space of di
  "Refutation protocol for the FNBR propositions",
 """P1-FNBR (reducibilidad): toda ventaja atribuida al "control del colapso" sin postselección es una ventaja de recursos y no de clase. Se refutaría con un problema que BQP con medición intermedia resuelva y BQP no, lo cual contradice un teorema. Se mantiene como corolario y no como hipótesis.
 P2-FNBR (frontera abrupta): un algoritmo que requiere entrelazamiento extensivo pierde su probabilidad de éxito de forma abrupta, y no gradual, al cruzar p_c. Test: insertar ruido de medición con tasa p en un circuito QFT de Clifford+T de n qubits y medir la fidelidad de salida contra p para n creciente. Se refuta si la pendiente máxima de la fidelidad no crece con n.
-P3-FNBR (TMP): s·p ≤ κ(64) ≈ 0,027 para Clifford brickwork (κ(n) aún decrece). Se refuta con p·s > κ(64) + 3σ estable en n ≥ 128.
+P3-FNBR (TMP): s·p ≤ κ(64) ≈ 0,027 para Clifford brickwork (κ(n) baja ≈ 2σ por escalón). Se refuta con p·s > κ(64) + 3σ estable en n ≥ 128.
 P4-FNBR (medidor): medir primero los qubits con D_i ≈ 1 reduce la pérdida de éxito respecto de un orden aleatorio. Test: benchmark de orden de medición en circuitos dinámicos de 20 a 30 qubits con vector de estado. Se refuta si la ventaja media es nula dentro del error.""",
 """P1-FNBR (reducibility): any advantage attributed to "collapse control" without postselection is a resource advantage, not a class advantage. It would be refuted by a problem that BQP with mid-circuit measurement solves and BQP does not, which contradicts a theorem. It stands as a corollary, not a hypothesis.
 P2-FNBR (abrupt boundary): an algorithm requiring extensive entanglement loses success probability abruptly, not gradually, when crossing p_c. Test: insert measurement noise at rate p into an n-qubit Clifford+T QFT circuit and measure output fidelity versus p for growing n. Refuted if the maximal fidelity slope does not grow with n.
-P3-FNBR (PMT): s·p ≤ κ(64) ≈ 0.027 for Clifford brickwork (κ(n) still decreasing). Refuted by p·s > κ(64) + 3σ, stable for n ≥ 128.
+P3-FNBR (PMT): s·p ≤ κ(64) ≈ 0.027 for Clifford brickwork (κ(n) falls ≈ 2σ per step). Refuted by p·s > κ(64) + 3σ, stable for n ≥ 128.
 P4-FNBR (meter): measuring D_i ≈ 1 qubits first reduces success loss compared with a random order. Test: measurement-order benchmark on 20–30-qubit dynamic circuits with state vectors. Refuted if the mean advantage is zero within error.""", None),
 
 # ---------------- MOVIMIENTO IV ----------------
@@ -346,21 +346,21 @@ Breaking point: an unmeasured quantum state carries real information, while a ha
 (1) La onda se mide (V = C_l1, s = S/(n/2)) y la partícula también (D, p). Ambas están ligadas por D² + V² ≤ 1 en un qubit y por una transición en p_c en muchos qubits.
 (2) El creador elige el instrumento, no el resultado (Kraus, medición diferida).
 (3) El colapso dirigido cuesta Θ(1/a) (BBBV), y el gratuito equivale a PP (Aaronson).
-(4) En circuitos que deben interferir y extraer a la vez, el producto s·p está acotado por κ, estimado aquí en κ(64) ≈ 0,027 para Clifford brickwork (κ(n) aún decrece), con óptimo en p_c/2.
+(4) En circuitos que deben interferir y extraer a la vez, el producto s·p está acotado por κ, estimado aquí en κ(64) ≈ 0,027 para Clifford brickwork (κ(n) baja ≈ 2σ por escalón), con óptimo en p_c/2.
 Lo que se descarta de 2025: creación de información, entropía negativa, P = NP por colapso y teoremas sin prueba. Lo que se conserva: la intuición de que la medición es una herramienta de diseño, ahora con su precio escrito.
 Pregunta abierta: si κ resulta universal entre conjuntos de compuertas, ¿es una constante de la teoría de la información cuántica o un artefacto de la geometría de la cadena?""",
 """The original question was whether one can identify what is wave and what is particle "not as observer but as creator with rules". The answer is yes, with four rules that are theorems or estimates, not metaphors.
 (1) The wave is measurable (V = C_l1, s = S/(n/2)) and so is the particle (D, p). They are tied by D² + V² ≤ 1 for one qubit and by a transition at p_c for many qubits.
 (2) The creator chooses the instrument, not the outcome (Kraus, deferred measurement).
 (3) Directed collapse costs Θ(1/a) (BBBV), and free collapse is equivalent to PP (Aaronson).
-(4) In circuits that must interfere and extract at once, the product s·p is bounded by κ, estimated here at κ(64) ≈ 0.027 for Clifford brickwork (κ(n) still decreasing), with optimum at p_c/2.
+(4) In circuits that must interfere and extract at once, the product s·p is bounded by κ, estimated here at κ(64) ≈ 0.027 for Clifford brickwork (κ(n) falls ≈ 2σ per step), with optimum at p_c/2.
 Discarded from 2025: information creation, negative entropy, P = NP via collapse, and theorems without proof. Kept: the intuition that measurement is a design tool, now with its price written down.
 Open question: if κ turns out universal across gate sets, is it a constant of quantum information theory or an artefact of chain geometry?""", None),
 
 (5, "SENTINEL",
  "SENTINEL",
 """Debilidades sustantivas, sin cosmética:
-1. κ(64) ≈ 0,027 se apoya en n ≤ 64, 24 muestras y una grilla de paso 0,03. κ(n) todavía decrece (0,036; 0,030; 0,027): la convergencia no está demostrada. Necesita n ≥ 256 y un análisis de tamaño finito. Estado: ESTIMACIÓN pendiente de V10.
+1. κ(64) ≈ 0,027 se apoya en n ≤ 64, 24 muestras y una grilla de paso 0,03. κ(n) baja (0,036; 0,030; 0,027) ≈ 2σ por escalón: ni la convergencia ni la bajada continua están demostradas. Necesita n ≥ 256 y un análisis de tamaño finito. Estado: ESTIMACIÓN pendiente de V10.
 2. La forma funcional s·p ≤ κ es una elección. Alternativas como s·p^α o s + λp no fueron descartadas formalmente. El argumento a favor del producto es cualitativo (anulación en los extremos).
 3. Los resultados valen para Clifford brickwork con mediciones Z. La universalidad de κ no está probada.
 4. P2, P3 y P4 no tienen todavía experimento ejecutado, salvo P3 en forma parcial.
@@ -369,7 +369,7 @@ Open question: if κ turns out universal across gate sets, is it a constant of q
 7. Las cotas de profundidad del Capítulo 25 se citan de memoria de la literatura y requieren V10 de los enunciados exactos.
 8. Esta tesis no pasó por un verificador formal. Por su propia regla (Capítulo 31), sus proposiciones originales siguen siendo conjeturas hasta que eso ocurra.""",
 """Substantive weaknesses, no cosmetics:
-1. κ(64) ≈ 0.027 rests on n ≤ 64, 24 samples and a 0.03 grid step. κ(n) still decreases (0.036; 0.030; 0.027): convergence is not demonstrated. It needs n ≥ 256 and a finite-size analysis. Status: ESTIMATE awaiting V10.
+1. κ(64) ≈ 0.027 rests on n ≤ 64, 24 samples and a 0.03 grid step. κ(n) falls (0.036; 0.030; 0.027) ≈ 2σ per step: neither convergence nor continued decrease is demonstrated. It needs n ≥ 256 and a finite-size analysis. Status: ESTIMATE awaiting V10.
 2. The functional form s·p ≤ κ is a choice. Alternatives such as s·p^α or s + λp were not formally ruled out. The case for the product is qualitative (vanishing at the extremes).
 3. Results hold for Clifford brickwork with Z measurements. The universality of κ is not proven.
 4. P2, P3 and P4 have no executed experiment yet, except P3 partially.
@@ -398,6 +398,7 @@ REFS = [
  "Holevo, A. S. (1973). Bounds for the quantity of information transmitted by a quantum communication channel. Probl. Inf. Transm. 9, 177.",
  "Ionicioiu, R. & Terno, D. R. (2011). Proposal for a quantum delayed-choice experiment. Phys. Rev. Lett. 107, 230406.",
  "Li, Y., Chen, X. & Fisher, M. P. A. (2018). Quantum Zeno effect and the many-body entanglement transition. Phys. Rev. B 98, 205136.",
+ "Li, Y., Chen, X. & Fisher, M. P. A. (2019). Measurement-driven entanglement transition in hybrid quantum circuits. Phys. Rev. B 100, 134306.",
  "McClean, J. R. et al. (2018). Barren plateaus in quantum neural network training landscapes. Nat. Commun. 9, 4812.",
  "Misra, B. & Sudarshan, E. C. G. (1977). The Zeno's paradox in quantum theory. J. Math. Phys. 18, 756.",
  "Montgomery, H. L. (1973). The pair correlation of zeros of the zeta function. Proc. Symp. Pure Math. 24, 181.",

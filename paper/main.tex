@@ -30,7 +30,7 @@ and we use $A=\{1,\dots,n/2\}$ and $s=S_A/(n/2)\in[0,1]$.
 \paragraph{Reproducibility.} All randomness (choice of Cliffords, which qubits are measured, and measurement outcomes) derives from one seed (20261203). \texttt{stim.Tableau.random} accepts no seed, so we enumerate the 11520 two-qubit Cliffords once (720 symplectic matrices times 16 Pauli signs) and draw from that list with a seeded NumPy generator. One command regenerates the data file byte for byte, and a test suite checks the rank routine, the entropy of product and Bell states, the group order and seed dependence. Sweep: $p\in\{0,0.03,\dots,0.39\}$.
 
 \section{Results}
-Figure~\ref{fig:s} and Table~\ref{tab:s} show $s(p)$. For $p\le0.09$, $s$ varies by $7$--$10\%$ between $n=32$ and $n=64$. For $p\ge0.15$ it decreases clearly with $n$ ($s(0.15)=0.208,\,0.156,\,0.095$ and $s(0.18)=0.130,\,0.099,\,0.049$ for $n=16,32,64$). This is the expected volume-law and area-law behaviour~\cite{li2018,skinner2019,gullans2020}, and the crossover lies within $0.12<p_c<0.18$, compatible with the value $p_c\approx0.16$ reported for Clifford brickwork circuits. With $n\le64$ and 24 samples a finite-size scaling collapse has no statistical power, so we claim no estimate of $p_c$.
+Figure~\ref{fig:s} and Table~\ref{tab:s} show $s(p)$. For $p\le0.09$, $s$ varies by $7$--$10\%$ between $n=32$ and $n=64$. For $p\ge0.15$ it decreases clearly with $n$ ($s(0.15)=0.208,\,0.156,\,0.095$ and $s(0.18)=0.130,\,0.099,\,0.049$ for $n=16,32,64$). This is the expected volume-law and area-law behaviour~\cite{li2018,skinner2019,gullans2020}, and the crossover lies within $0.12<p_c<0.18$, compatible with the value $p_c\approx0.16$ reported for this circuit class ($p_c\approx0.16$ in Ref.~\cite{li2019}; $p_c=0.1593(5)$ in Ref.~\cite{gullans2020}, which uses periodic boundaries, whereas our chain is open). With $n\le64$ and 24 samples a finite-size scaling collapse has no statistical power, so we claim no estimate of $p_c$.
 
 \begin{figure}[t]
 \centering
@@ -93,6 +93,7 @@ Is there a known bound or scaling form for $\max_p\,p\,s(p;n)$, or a reason it s
 
 \begin{thebibliography}{9}
 \bibitem{li2018} Y.~Li, X.~Chen, M.~P.~A.~Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys.\ Rev.\ B \textbf{98}, 205136 (2018).
+\bibitem{li2019} Y.~Li, X.~Chen, M.~P.~A.~Fisher, Measurement-driven entanglement transition in hybrid quantum circuits, Phys.\ Rev.\ B \textbf{100}, 134306 (2019).
 \bibitem{skinner2019} B.~Skinner, J.~Ruhman, A.~Nahum, Measurement-induced phase transitions in the dynamics of entanglement, Phys.\ Rev.\ X \textbf{9}, 031009 (2019).
 \bibitem{gullans2020} M.~J.~Gullans, D.~A.~Huse, Dynamical purification phase transition induced by quantum measurements, Phys.\ Rev.\ X \textbf{10}, 041020 (2020).
 \bibitem{aaronson2004} S.~Aaronson, D.~Gottesman, Improved simulation of stabilizer circuits, Phys.\ Rev.\ A \textbf{70}, 052328 (2004).

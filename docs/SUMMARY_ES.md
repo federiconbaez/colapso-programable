@@ -12,7 +12,7 @@ Barrido: n ∈ {16, 32, 64}, p ∈ {0, 0,03, …, 0,39}, 24 muestras por punto, 
 
 ## Qué se encontró
 
-1. **La transición aparece donde debe.** Para p ≤ 0,09, s varía poco con n entre 32 y 64 (7–10 %); para p ≥ 0,15 cae al crecer n (s(0,15) = 0,208 / 0,156 / 0,095 y s(0,18) = 0,130 / 0,099 / 0,049 para n = 16 / 32 / 64). Es compatible con el p_c ≈ 0,16 publicado para Clifford brickwork. **No se reclama un p_c preciso**: con n ≤ 64 y 24 muestras no alcanza para un colapso por tamaño finito.
+1. **La transición aparece donde debe.** Para p ≤ 0,09, s varía poco con n entre 32 y 64 (7–10 %); para p ≥ 0,15 cae al crecer n (s(0,15) = 0,208 / 0,156 / 0,095 y s(0,18) = 0,130 / 0,099 / 0,049 para n = 16 / 32 / 64). Es compatible con el p_c ≈ 0,16 publicado para Clifford brickwork (Li–Chen–Fisher 2019: ≈ 0,16; Gullans–Huse 2020: 0,1593(5), bordes periódicos). **No se reclama un p_c preciso**: con n ≤ 64 y 24 muestras no alcanza para un colapso por tamaño finito.
 2. **Un producto que es máximo dentro de la fase de volumen.** Se define κ(n) = max_p p·s(p; n) sobre la grilla:
 
    | n | κ(n) | IC 95 % (bootstrap) | p* |
