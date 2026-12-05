@@ -1,6 +1,6 @@
 # Monitored Clifford circuits: a small study of max_p p·s(p)
 
-*Federico Nicolas Baez Rizzo (independent researcher, Buenos Aires). Code, data and thesis: this repository. Status: exploratory, not peer reviewed. Feedback and refutations are welcome.*
+*Federico Nicolas Baez Rizzo (independent researcher, Buenos Aires). Code, data and thesis: this repository. Status: exploratory, not peer reviewed. Feedback and refutations are welcome. A 4-page note with the same content: `paper/main.pdf`.*
 
 ## What was done
 
@@ -8,31 +8,33 @@ Brickwork random Clifford circuits on an open chain of n qubits, simulated exact
 
   s = S_{n/2} / (n/2),  with S_A = rank_GF(2)(G|_A) − |A|.
 
-Sweep: n ∈ {16, 32, 64}, p ∈ {0, 0.03, …, 0.39}, 24 samples per point, seed 20261203. The run is fully reproducible (`python3 src/mipt.py 16,32,64 24` regenerates `data/mipt.csv` byte for byte; `pytest` checks the pieces).
+Sweeps: n ∈ {16, 32, 64, 128}, 200 samples per point; p ∈ {0, 0.03, …, 0.39} (main grid) and p ∈ {0.05, …, 0.12} with step 0.01 (fine grid). Seed 20261203. Everything is reproducible: all randomness derives from the seed (`python3 src/mipt.py 16,32,64,128 200` regenerates `data/mipt.csv` byte for byte; `pytest` checks the pieces). A depth check with 4n layers (n = 32, 64, 128; p = 0.06, 0.09) shows no systematic under-saturation (changes of a few percent, mixed signs).
 
 ## What was found
 
-1. **The transition is where it should be.** For p ≤ 0.09, s varies little with n between 32 and 64 (7–10 %); for p ≥ 0.15 it falls with n (s(0.15) = 0.208 / 0.156 / 0.095 and s(0.18) = 0.130 / 0.099 / 0.049 for n = 16 / 32 / 64). This is compatible with the published p_c ≈ 0.16 for Clifford brickwork (Li–Chen–Fisher 2019: ≈ 0.16; Gullans–Huse 2020: 0.1593(5), periodic boundaries). **No precise p_c is claimed**: n ≤ 64 and 24 samples are not enough for a finite-size scaling collapse.
-2. **A product that is maximal inside the volume phase.** Define κ(n) = max_p p·s(p; n) on the grid:
+1. **s decreases with n at every p > 0.** The ratio s(2n)/s(n) is 0.93–0.96 at p = 0.06, ≈ 0.9 at p = 0.09, 0.78–0.88 at p = 0.12, 0.61–0.70 at p = 0.15 and 0.49–0.60 at p = 0.18. Below p ≈ 0.09 the decrease is slow and nearly constant: **no volume-law plateau is resolved up to n = 128**. The decrease accelerates beyond p ≈ 0.12, compatible with the published p_c ≈ 0.16 for Clifford brickwork (Li–Chen–Fisher 2019: ≈ 0.16; Gullans–Huse 2020: 0.1593(5), periodic boundaries). **p_c is not estimated.**
+2. **κ(n) = max_p p·s(p; n) keeps decreasing, with shrinking steps.**
 
-   | n | κ(n) | 95 % interval (bootstrap) | p* |
+   | n | κ(n), fine grid | 95 % interval (bootstrap) | p* |
    |---|---|---|---|
-   | 16 | 0.0356 | [0.031, 0.043] | 0.12 |
-   | 32 | 0.0300 | [0.028, 0.033] | 0.09 |
-   | 64 | 0.0270 | [0.026, 0.029] | 0.09 |
+   | 16 | 0.0339 | [0.033, 0.036] | 0.11 |
+   | 32 | 0.0302 | [0.030, 0.031] | 0.08 |
+   | 64 | 0.0271 | [0.027, 0.028] | 0.08 |
+   | 128 | 0.0254 | [0.025, 0.026] | 0.07 |
 
-   The maximum sits near p_c/2, well inside the volume phase.
+   Each step is statistically significant (4.0σ, 6.4σ, 6.3σ; main grid 3.2σ, 4.6σ, 5.5σ) but shrinks: 0.0037, 0.0031, 0.0016. The upward bias of taking a maximum of noisy values is ≤ 0.0007. These are statistical uncertainties only.
 
 ## What is NOT claimed
 
-- κ(n) **has not demonstrably converged**: the point estimates decrease with n, but a parametric bootstrap (`src/kappa_bootstrap.py`) puts each step at about 1.6–1.9σ (2.7σ from n = 16 to 64), so slow continued decrease and saturation are both compatible with the data. No κ_∞ is estimated; κ(64) is at most a tentative upper bound if the trend continues. The upward bias of taking a maximum of noisy values is small (≤ 0.001).
-- κ is *defined* as a maximum, so the "bound" s·p ≤ κ(n) is a restatement, not a law. The thesis calls it a conjecture; its content would come only from predicting κ from something else (p_c, the shape of s(p), exponents).
-- The p grid has step 0.03, so p* has ±0.015 uncertainty and κ may be slightly underestimated.
-- Results hold only for Clifford brickwork with Z measurements. Nothing is claimed for Haar circuits or other gate sets.
+- No limit κ_∞ is extrapolated. Since s(p; n) still drifts with n at small p, a limit below 0.025 is plausible.
+- κ is *defined* as a maximum, so the "bound" s·p ≤ κ(n) is a restatement, not a law. It would gain content only if κ could be predicted from something else (p_c, the shape of s(p), exponents).
+- p_c is neither estimated nor tested, and no volume-law phase is claimed from these data alone.
+- p* drifts from 0.11 to 0.07, so "p* ≈ p_c/2" holds only loosely.
+- Results hold for Clifford brickwork with Z measurements on open chains only.
 
 ## Question for specialists
 
-Is there a known bound or scaling for max_p p·s(p) (a "most extractable information while still in the volume phase" quantity), or a reason it should or should not converge as n → ∞? The next experiment is `python3 src/mipt.py 128,256 200` with a finer grid around p ∈ [0.05, 0.12].
+Does max_p p·s(p; n) have a finite limit, or a bound or scaling form? Equivalently: with what functional form (power law, logarithmic, or a plateau at larger sizes) does s(p; n) approach its large-n limit for p < p_c? The next experiment is n = 256, 512 with a finer grid in p ∈ [0.04, 0.12].
 
 ## Reproduce
 
@@ -40,9 +42,9 @@ Is there a known bound or scaling for max_p p·s(p) (a "most extractable informa
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 pytest -q
-python3 src/mipt.py 16,32,64 24     # ~20 s on a desktop CPU
+python3 src/mipt.py 16,32,64,128 200     # ~13 min on a desktop CPU
+python3 src/mipt.py 16,32,64,128 200 --pmin 0.05 --pmax 0.12 --pstep 0.01 --out data/mipt_fine.csv
 python3 src/plot.py
 python3 src/kappa_bootstrap.py
+python3 src/kappa_bootstrap.py --data data/mipt_fine.csv
 ```
-
-A 3-page note with the same content: `paper/main.pdf` (LaTeX source in `paper/main.tex`).

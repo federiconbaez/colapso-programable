@@ -109,10 +109,10 @@ def run(n, p, depth, rng):
     return half_entropy(sim, n) / (n / 2)
 
 
-def sweep(ns, samples, seed=DEFAULT_SEED, pmax=0.39, pstep=0.03, depth_factor=2, log=print):
+def sweep(ns, samples, seed=DEFAULT_SEED, pmax=0.39, pstep=0.03, depth_factor=2, log=print, pmin=0.0):
     """Barrido completo. Devuelve filas (n, p, s_mean, s_sem)."""
     rng = np.random.default_rng(seed)
-    ps = [round(x, 3) for x in np.arange(0.0, pmax + pstep / 2, pstep)]
+    ps = [round(x, 3) for x in np.arange(pmin, pmax + pstep / 2, pstep)]
     rows = []
     for n in ns:
         for p in ps:
@@ -128,12 +128,13 @@ def main():
     ap.add_argument("samples", type=int, help="realizaciones por punto (n, p)")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "mipt.csv")
+    ap.add_argument("--pmin", type=float, default=0.0)
     ap.add_argument("--pmax", type=float, default=0.39)
     ap.add_argument("--pstep", type=float, default=0.03)
     ap.add_argument("--depth-factor", type=int, default=2, help="profundidad = depth_factor * n capas")
     a = ap.parse_args()
     ns = [int(x) for x in a.ns.split(",")]
-    rows = sweep(ns, a.samples, a.seed, a.pmax, a.pstep, a.depth_factor, log=lambda *x: print(*x, flush=True))
+    rows = sweep(ns, a.samples, a.seed, a.pmax, a.pstep, a.depth_factor, log=lambda *x: print(*x, flush=True), pmin=a.pmin)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with open(a.out, "w", newline="") as f:
         w = csv.writer(f)

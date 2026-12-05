@@ -17,79 +17,86 @@
 \maketitle
 
 \begin{abstract}
-We simulate brickwork random Clifford circuits with single-qubit $Z$ measurements at rate $p$ on open chains of $n=16,32,64$ qubits, 24 samples per point, and record the half-chain entanglement density $s=S_{n/2}/(n/2)$. The data are compatible with the volume-to-area transition at the reported $p_c\approx0.16$, with no precise $p_c$ claimed. We then look at $\kappa(n)=\max_p\,p\,s(p;n)$, the largest product of measurement rate and entanglement density reachable on our grid. We find $\kappa=0.036,\,0.030,\,0.027$ for $n=16,32,64$, attained at $p^\ast\approx p_c/2$. A parametric bootstrap puts each step of this decrease at about $2\sigma$ (2.7$\sigma$ end to end), so the data neither establish convergence nor rule it out; and since $\kappa$ is defined as a maximum, it carries no predictive content by itself. We state the question of whether it admits a bound or scaling form, and release code and data that reproduce every number byte for byte.
+We simulate brickwork random Clifford circuits with single-qubit $Z$ measurements at rate $p$ on open chains of $n=16,32,64,128$ qubits (200 samples per point) and record the half-chain entanglement density $s=S_{n/2}/(n/2)$. The entanglement density decreases with $n$ at every $p>0$ in the range studied, and the decrease accelerates markedly beyond $p\approx0.12$; no volume-law plateau is resolved for $p\lesssim0.09$ up to $n=128$, and we do not locate $p_c$. We then look at $\kappa(n)=\max_p\,p\,s(p;n)$, the largest product of measurement rate and entanglement density on our grid. We find $\kappa=0.034,\,0.030,\,0.027,\,0.025$ for $n=16,\dots,128$ on a fine grid, with the maximizer drifting from $p^\ast=0.11$ to $0.07$. Each step is statistically significant ($4$--$6\sigma$), but the steps shrink ($0.0037$, $0.0031$, $0.0016$) and we cannot extrapolate a limit. Since $\kappa$ is defined as a maximum, it carries no predictive content by itself; we state the question of whether it admits a bound or scaling form, and release code and data that reproduce every number byte for byte.
 \end{abstract}
 
 \section{Setup}
-Consider an open chain of $n$ qubits in $|0\rangle^{\otimes n}$. At layer $t$ we apply independent uniformly random two-qubit Clifford gates on the pairs $(a,a+1)$ with $a\equiv t \pmod 2$, and then measure each qubit in the $Z$ basis with probability $p$. We run $2n$ layers. The circuits are simulated exactly with Stim~\cite{gidney2021} using stabilizer tableaux~\cite{aaronson2004}. For a region $A$ of the final stabilizer state with generator matrix $G$, the entanglement entropy in bits is
+These are the circuits of the measurement-induced entanglement transition~\cite{li2018,li2019,skinner2019,gullans2020}. Consider an open chain of $n$ qubits in $|0\rangle^{\otimes n}$. At layer $t$ we apply independent uniformly random two-qubit Clifford gates on the pairs $(a,a+1)$ with $a\equiv t \pmod 2$, and then measure each qubit in the $Z$ basis with probability $p$. We run $2n$ layers. The circuits are simulated exactly with Stim~\cite{gidney2021} using stabilizer tableaux~\cite{aaronson2004}. For a region $A$ of the final stabilizer state with generator matrix $G$, the entanglement entropy in bits is
 \begin{equation}
 S_A=\operatorname{rank}_{\mathrm{GF}(2)}\!\left(G|_A\right)-|A|,
 \end{equation}
 and we use $A=\{1,\dots,n/2\}$ and $s=S_A/(n/2)\in[0,1]$.
 
-\paragraph{Reproducibility.} All randomness (choice of Cliffords, which qubits are measured, and measurement outcomes) derives from one seed (20261203). \texttt{stim.Tableau.random} accepts no seed, so we enumerate the 11520 two-qubit Cliffords once (720 symplectic matrices times 16 Pauli signs) and draw from that list with a seeded NumPy generator. One command regenerates the data file byte for byte, and a test suite checks the rank routine, the entropy of product and Bell states, the group order and seed dependence. Sweep: $p\in\{0,0.03,\dots,0.39\}$.
+\paragraph{Reproducibility.} All randomness (choice of Cliffords, which qubits are measured, and measurement outcomes) derives from one seed (20261203). \texttt{stim.Tableau.random} accepts no seed, so we enumerate the 11520 two-qubit Cliffords once (720 symplectic matrices times 16 Pauli signs) and draw from that list with a seeded NumPy generator. One command regenerates the data file byte for byte, and a test suite checks the rank routine, the entropy of product and Bell states, the group order and seed dependence. Main sweep: $p\in\{0,0.03,\dots,0.39\}$, 200 samples per point. Fine sweep: $p\in\{0.05,0.06,\dots,0.12\}$, 200 samples per point. An earlier run with 24 samples and $n\le64$ is kept in the repository as a preliminary dataset.
+
+\paragraph{Depth check.} To test whether $2n$ layers suffice to saturate $s$, we repeated $n=32,64,128$ at $p=0.06,0.09$ with $4n$ layers. The changes are $-3.4\%$ to $+6.5\%$ of $s$ at $n=32$, and at most $\pm2.7\%$ for $n\ge64$, with mixed signs and within about $2.4\sigma$; we find no systematic under-saturation, and treat this as a systematic uncertainty of a few percent.
 
 \section{Results}
-Figure~\ref{fig:s} and Table~\ref{tab:s} show $s(p)$. For $p\le0.09$, $s$ varies by $7$--$10\%$ between $n=32$ and $n=64$. For $p\ge0.15$ it decreases clearly with $n$ ($s(0.15)=0.208,\,0.156,\,0.095$ and $s(0.18)=0.130,\,0.099,\,0.049$ for $n=16,32,64$). This is the expected volume-law and area-law behaviour~\cite{li2018,skinner2019,gullans2020}, and the crossover lies within $0.12<p_c<0.18$, compatible with the value $p_c\approx0.16$ reported for this circuit class ($p_c\approx0.16$ in Ref.~\cite{li2019}; $p_c=0.1593(5)$ in Ref.~\cite{gullans2020}, which uses periodic boundaries, whereas our chain is open). With $n\le64$ and 24 samples a finite-size scaling collapse has no statistical power, so we claim no estimate of $p_c$.
+Figure~\ref{fig:s} and Table~\ref{tab:s} show $s(p)$. For every $p>0$, $s$ decreases with $n$. The ratio $s(2n)/s(n)$ is $0.93$--$0.96$ at $p=0.06$, about $0.9$ at $p=0.09$, $0.78$--$0.88$ at $p=0.12$, $0.61$--$0.70$ at $p=0.15$ and $0.49$--$0.60$ at $p=0.18$, so the decrease is slow and nearly constant at small $p$ and accelerates steeply beyond $p\approx0.12$. For $p\le0.09$ this is not the plateau expected for a volume-law phase in the thermodynamic limit: either finite-size corrections are large up to $n=128$, or the plateau sets in only at larger sizes. The qualitative change of behaviour near $p\approx0.12$--$0.18$ is compatible with the value $p_c\approx0.16$ reported for this circuit class ($p_c\approx0.16$ in Ref.~\cite{li2019}; $p_c=0.1593(5)$ in Ref.~\cite{gullans2020}, which uses periodic boundaries, whereas our chain is open), but our data neither locate nor test it.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_mipt.pdf}
-\caption{(a) $s(p)$ for $n=16,32,64$ with standard errors; grey band: $0.12<p<0.18$. (b) $p\,s(p)$; stars mark the maximum that defines $\kappa(n)$.}
+\caption{(a) $s(p)$ for $n=16,32,64,128$ with standard errors (200 samples); grey band: $0.12<p<0.18$. (b) $p\,s(p)$; stars mark the maximum that defines $\kappa(n)$ on the main grid.}
 \label{fig:s}
 \end{figure}
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lccc}
+\begin{tabular}{lcccc}
 \toprule
-$p$ & $n=16$ & $n=32$ & $n=64$\\
+$p$ & $n=16$ & $n=32$ & $n=64$ & $n=128$\\
 \midrule
-0.00 & 0.880 $\pm$ 0.017 & 0.961 $\pm$ 0.007 & 0.973 $\pm$ 0.004\\
-0.03 & 0.646 $\pm$ 0.020 & 0.635 $\pm$ 0.016 & 0.608 $\pm$ 0.012\\
-0.06 & 0.500 $\pm$ 0.033 & 0.461 $\pm$ 0.016 & 0.430 $\pm$ 0.012\\
-0.09 & 0.339 $\pm$ 0.027 & 0.333 $\pm$ 0.018 & 0.299 $\pm$ 0.009\\
-0.12 & 0.297 $\pm$ 0.033 & 0.193 $\pm$ 0.019 & 0.174 $\pm$ 0.013\\
-0.15 & 0.208 $\pm$ 0.025 & 0.156 $\pm$ 0.013 & 0.095 $\pm$ 0.007\\
-0.18 & 0.130 $\pm$ 0.024 & 0.099 $\pm$ 0.015 & 0.049 $\pm$ 0.007\\
-0.24 & 0.073 $\pm$ 0.015 & 0.042 $\pm$ 0.008 & 0.027 $\pm$ 0.005\\
-0.30 & 0.057 $\pm$ 0.015 & 0.031 $\pm$ 0.007 & 0.013 $\pm$ 0.004\\
+0.00 & 0.889$\pm$0.006 & 0.950$\pm$0.003 & 0.973$\pm$0.001 & 0.988$\pm$0.001 \\
+0.03 & 0.639$\pm$0.009 & 0.653$\pm$0.005 & 0.619$\pm$0.003 & 0.598$\pm$0.002 \\
+0.06 & 0.496$\pm$0.010 & 0.477$\pm$0.006 & 0.445$\pm$0.004 & 0.420$\pm$0.002 \\
+0.09 & 0.355$\pm$0.010 & 0.323$\pm$0.006 & 0.296$\pm$0.004 & 0.268$\pm$0.002 \\
+0.12 & 0.257$\pm$0.009 & 0.222$\pm$0.006 & 0.173$\pm$0.004 & 0.152$\pm$0.002 \\
+0.15 & 0.202$\pm$0.008 & 0.141$\pm$0.005 & 0.097$\pm$0.003 & 0.059$\pm$0.002 \\
+0.18 & 0.156$\pm$0.008 & 0.093$\pm$0.004 & 0.053$\pm$0.002 & 0.026$\pm$0.001 \\
+0.24 & 0.089$\pm$0.007 & 0.051$\pm$0.003 & 0.025$\pm$0.002 & 0.012$\pm$0.001 \\
+0.30 & 0.052$\pm$0.005 & 0.027$\pm$0.003 & 0.016$\pm$0.001 & 0.007$\pm$0.001 \\
 \bottomrule
 \end{tabular}
-\caption{Entanglement density $s(p;n)$, mean $\pm$ standard error over 24 samples (selected rows of \texttt{data/mipt.csv}). The standard error is $\mathrm{std}/\sqrt{N}$ with the population standard deviation (ddof\,=\,0), which underestimates it by about 2\%.}
+\caption{Entanglement density $s(p;n)$, mean $\pm$ standard error over 200 samples (selected rows of \texttt{data/mipt.csv}). The standard error is $\mathrm{std}/\sqrt{N}$ with the population standard deviation (ddof\,=\,0), which underestimates it by about 0.25\%.}
 \label{tab:s}
 \end{table}
 
-\paragraph{The product $p\,s(p)$.} Since $p$ is the per-layer probability of extracting a classical bit from each qubit, $p\,s$ trades extraction against remaining entanglement. We define $\kappa(n)=\max_p\,p\,s(p;n)$ on the grid. Because $\kappa$ is the maximum of noisy estimates it is biased upward, and differences between sizes are only a few standard errors, so we quantify both with a parametric bootstrap (20\,000 draws; each $s(p;n)$ resampled as a normal with the tabulated mean and standard error, independently across grid points):
+\paragraph{The product $p\,s(p)$.} Since $p$ is the per-layer probability of extracting a classical bit from each qubit, $p\,s$ trades extraction against remaining entanglement. We define $\kappa(n)=\max_p\,p\,s(p;n)$ on a grid. Because $\kappa$ is the maximum of noisy estimates it is biased upward, and we quantify this and the differences between sizes with a parametric bootstrap (20\,000 draws; each $s(p;n)$ resampled as a normal with the tabulated mean and standard error, independently across grid points):
 \begin{center}
-\begin{tabular}{lccc}
+\small
+\begin{tabular}{llcccc}
 \toprule
-$n$ & 16 & 32 & 64\\
+ & $n$ & 16 & 32 & 64 & 128\\
 \midrule
-$\kappa(n)$ (observed) & 0.0356 & 0.0300 & 0.0270\\
-bootstrap bias & $+0.0009$ & $+0.0001$ & $+0.0001$\\
-95\% interval & [0.031, 0.043] & [0.028, 0.033] & [0.026, 0.029]\\
-$p^\ast$ & 0.12 & 0.09 & 0.09\\
+main grid (step 0.03) & $\kappa(n)$ & 0.0319 & 0.0291 & 0.0267 & 0.0252\\
+ & 95\% interval & [0.031, 0.034] & [0.028, 0.030] & [0.026, 0.027] & [0.025, 0.026]\\
+ & $p^\ast$ & 0.09 & 0.09 & 0.06 & 0.06\\
+\midrule
+fine grid (step 0.01) & $\kappa(n)$ & 0.0339 & 0.0302 & 0.0271 & 0.0254\\
+ & 95\% interval & [0.033, 0.036] & [0.030, 0.031] & [0.027, 0.028] & [0.025, 0.026]\\
+ & $p^\ast$ & 0.11 & 0.08 & 0.08 & 0.07\\
 \bottomrule
 \end{tabular}
 \end{center}
-The differences are $\kappa(16)-\kappa(32)=0.0056\pm0.0035$ ($1.6\sigma$), $\kappa(32)-\kappa(64)=0.0030\pm0.0016$ ($1.9\sigma$) and $\kappa(16)-\kappa(64)=0.0087\pm0.0033$ ($2.7\sigma$). The maximum lies near $p_c/2$, inside the volume-law phase. The bootstrap treats the observed means as the truth and ignores the grid discretization in $p$, so these are optimistic uncertainties.
+On the fine grid, $\kappa(16)-\kappa(32)=0.0037\pm0.0009$ ($4.0\sigma$), $\kappa(32)-\kappa(64)=0.0031\pm0.0005$ ($6.4\sigma$) and $\kappa(64)-\kappa(128)=0.0016\pm0.0003$ ($6.3\sigma$); the main grid gives $3.2\sigma$, $4.6\sigma$ and $5.5\sigma$. The bootstrap bias of taking a maximum is at most $+0.0007$. These are statistical uncertainties only: they treat the observed means as the truth, and ignore the grid discretization in $p$ (step $0.01$ gives $\pm0.005$ on $p^\ast$) and the few-percent systematic uncertainty from the depth check.
 
 \section{What is not claimed}
 \begin{itemize}
-\item The point estimates of $\kappa(n)$ decrease with $n$, but each step is only about $2\sigma$: the data are compatible with a slow continued decrease and, though less comfortably, with saturation. No limit $\kappa_\infty$ is estimated; $\kappa(64)$ is at most a tentative upper bound if the trend continues.
+\item $\kappa(n)$ decreases significantly from $n=16$ to $n=128$, but the steps shrink and we do not extrapolate a limit $\kappa_\infty$. Because $s(p;n)$ is itself still drifting with $n$ at small $p$, a limit of $\kappa$ below $0.025$ is plausible; we cannot say by how much.
 \item Because $\kappa$ is defined as a maximum, the inequality $p\,s(p;n)\le\kappa(n)$ is a restatement, not a law. It would gain content only if $\kappa$ could be predicted from other quantities (for example $p_c$, the shape of $s(p)$ or critical exponents).
-\item The grid step $0.03$ gives $\pm0.015$ uncertainty on $p^\ast$, and $\kappa$ may be slightly underestimated.
-\item Results hold for Clifford brickwork with $Z$ measurements only. Nothing is claimed for Haar-random circuits, other gate sets or other measurement bases.
+\item We do not locate or estimate $p_c$, and we do not claim a volume-law phase from these data alone.
+\item The maximizer $p^\ast$ drifts from $0.11$ to $0.07$ across sizes, so ``$p^\ast\approx p_c/2$'' holds only loosely, for $n\ge32$.
+\item Results hold for Clifford brickwork with $Z$ measurements on open chains only. Nothing is claimed for Haar-random circuits, other gate sets, or other measurement bases.
 \end{itemize}
 
 \section{Open question}
-Is there a known bound or scaling form for $\max_p\,p\,s(p;n)$, or a reason it should or should not converge as $n\to\infty$? The natural next experiment is $n=128,256$ with 200 samples and a finer grid in $p\in[0.05,0.12]$, which the released code supports directly (\texttt{src/mipt.py}; the uncertainty analysis above is \texttt{src/kappa\_bootstrap.py}).
+Does $\kappa(n)$ have a finite limit, and is there a bound or scaling form for $\max_p\,p\,s(p;n)$? Equivalently: with what functional form does $s(p;n)$ approach its large-$n$ limit for $p<p_c$ (power law, logarithmic, or a plateau only at larger sizes)? The natural next experiment is $n=256,512$ with a finer grid in $p\in[0.04,0.12]$, which the released code supports directly (\texttt{src/mipt.py}; the uncertainty analysis above is \texttt{src/kappa\_bootstrap.py}).
 
 \paragraph{Availability.} Code, data, tests and the figure: \url{https://github.com/federiconbaez/colapso-programable}.
 
-\paragraph{AI assistance.} The code and the text of this note were produced with the assistance of an AI model (Claude, Anthropic). All numbers are produced by the released code from the released data file; the author is responsible for the content.
+\paragraph{AI assistance.} The code and the text of this note were produced with the assistance of an AI model (Claude, Anthropic). All numbers are produced by the released code from the released data files; the author is responsible for the content.
 
 \begin{thebibliography}{9}
 \bibitem{li2018} Y.~Li, X.~Chen, M.~P.~A.~Fisher, Quantum Zeno effect and the many-body entanglement transition, Phys.\ Rev.\ B \textbf{98}, 205136 (2018).
